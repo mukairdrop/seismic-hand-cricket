@@ -29,7 +29,7 @@ export default function Home() {
     useState(0);
 
   const [status, setStatus] =
-    useState("Start Your Innings");
+    useState("WELCOME TO SEISMIC PREMIER LEAGUE");
 
   const [computerRun, setComputerRun] =
     useState(null);
@@ -51,9 +51,7 @@ export default function Home() {
     loadMatch(accounts[0]);
   }
 
-  async function loadMatch(
-    address
-  ) {
+  async function loadMatch(address) {
 
     const provider =
       new ethers.BrowserProvider(
@@ -71,23 +69,14 @@ export default function Home() {
       );
 
     const data =
-      await contract.getMatch(
-        address
-      );
+      await contract.getMatch(address);
 
     setScore(Number(data[0]));
 
     setBalls(Number(data[2]));
-
-    if(data[3]) {
-
-      setStatus("INNINGS OVER");
-    }
   }
 
-  async function play(
-    run
-  ) {
+  async function play(run) {
 
     try {
 
@@ -138,7 +127,7 @@ export default function Home() {
 
       if(run === comp) {
 
-        setStatus("OUT!");
+        setStatus("🔥 OUT 🔥");
 
       } else {
 
@@ -146,13 +135,23 @@ export default function Home() {
           "+" + run + " RUNS"
         );
 
-        if(run === 4 || run === 6) {
+        if(run === 4) {
 
           confetti({
 
-            particleCount: 150,
+            particleCount: 120,
 
-            spread: 100
+            spread: 90
+          });
+        }
+
+        if(run === 6) {
+
+          confetti({
+
+            particleCount: 300,
+
+            spread: 180
           });
         }
       }
@@ -160,7 +159,7 @@ export default function Home() {
       if(updatedBalls >= 10) {
 
         setStatus(
-          "INNINGS COMPLETE"
+          "🏆 INNINGS COMPLETE 🏆"
         );
       }
 
@@ -203,24 +202,36 @@ export default function Home() {
 
     setBalls(0);
 
+    setComputerRun(null);
+
     setStatus(
       "NEW MATCH STARTED"
     );
-
-    setComputerRun(null);
   }
 
   return (
 
-    <main className="min-h-screen bg-gradient-to-b from-green-900 via-black to-black text-white overflow-hidden">
+    <main
+      className="
+      min-h-screen
+      text-white
+      relative
+      overflow-hidden
+      bg-[url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2070')]
+      bg-cover
+      bg-center
+    "
+    >
 
-      <div className="max-w-5xl mx-auto p-8">
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+
+      <div className="relative z-10 max-w-6xl mx-auto p-8">
 
         <motion.h1
 
           initial={{
             opacity: 0,
-            y: -50
+            y: -100
           }}
 
           animate={{
@@ -228,20 +239,52 @@ export default function Home() {
             y: 0
           }}
 
-          className="text-6xl font-bold text-center mb-8 text-yellow-400"
+          className="
+          text-7xl
+          font-black
+          text-center
+          mb-8
+          bg-gradient-to-r
+          from-yellow-300
+          via-orange-500
+          to-red-500
+          bg-clip-text
+          text-transparent
+          drop-shadow-[0_0_30px_rgba(255,165,0,0.8)]
+        "
         >
 
-          🏏 Seismic Hand Cricket
+          🏏 SEISMIC HAND CRICKET
 
         </motion.h1>
 
-        <div className="flex justify-center mb-8">
+        <div className="flex justify-center mb-10">
 
-          <button
+          <motion.button
+
+            whileHover={{
+              scale: 1.08
+            }}
+
+            whileTap={{
+              scale: 0.95
+            }}
 
             onClick={connectWallet}
 
-            className="bg-blue-600 px-6 py-3 rounded-2xl text-xl shadow-lg hover:scale-105 transition"
+            className="
+            px-8
+            py-4
+            rounded-full
+            text-xl
+            font-bold
+            bg-gradient-to-r
+            from-cyan-500
+            to-blue-700
+            shadow-[0_0_40px_rgba(0,200,255,0.8)]
+            border
+            border-cyan-300
+          "
           >
 
             {
@@ -258,44 +301,74 @@ export default function Home() {
 
               :
 
-              "Connect Wallet"
+              "CONNECT WALLET"
             }
 
-          </button>
+          </motion.button>
 
         </div>
 
-        <div className="grid grid-cols-2 gap-6 mb-10">
+        <div className="grid grid-cols-2 gap-8 mb-10">
 
-          <div className="bg-black/50 p-6 rounded-3xl border border-yellow-500">
+          <motion.div
 
-            <h2 className="text-3xl mb-4">
+            whileHover={{
+              scale: 1.03
+            }}
 
-              Scoreboard
+            className="
+            backdrop-blur-xl
+            bg-white/10
+            border
+            border-green-400/50
+            rounded-[30px]
+            p-8
+            shadow-[0_0_40px_rgba(0,255,120,0.3)]
+          "
+          >
+
+            <h2 className="text-4xl mb-6 font-bold text-green-300">
+
+              LIVE SCORE
 
             </h2>
 
-            <p className="text-5xl font-bold text-green-400">
+            <p className="text-8xl font-black text-green-400">
 
               {score}
 
             </p>
 
-            <p className="mt-4 text-xl">
+            <p className="mt-4 text-2xl text-white/80">
 
-              Balls:
+              BALLS:
               {" "}
               {balls}
               /10
             </p>
 
-          </div>
+          </motion.div>
 
-          <div className="bg-black/50 p-6 rounded-3xl border border-red-500">
+          <motion.div
 
-            <h2 className="text-3xl mb-4">
+            whileHover={{
+              scale: 1.03
+            }}
 
-              Match Status
+            className="
+            backdrop-blur-xl
+            bg-white/10
+            border
+            border-red-400/50
+            rounded-[30px]
+            p-8
+            shadow-[0_0_40px_rgba(255,0,80,0.3)]
+          "
+          >
+
+            <h2 className="text-4xl mb-6 font-bold text-red-300">
+
+              MATCH STATUS
 
             </h2>
 
@@ -313,7 +386,12 @@ export default function Home() {
                 opacity: 1
               }}
 
-              className="text-4xl font-bold text-yellow-400"
+              className="
+              text-5xl
+              font-black
+              text-yellow-300
+              drop-shadow-[0_0_20px_rgba(255,255,0,0.7)]
+            "
             >
 
               {status}
@@ -324,20 +402,37 @@ export default function Home() {
 
               computerRun && (
 
-                <p className="mt-4 text-2xl">
+                <motion.p
 
-                  Computer:
+                  initial={{
+                    opacity: 0
+                  }}
+
+                  animate={{
+                    opacity: 1
+                  }}
+
+                  className="
+                  mt-6
+                  text-3xl
+                  font-bold
+                  text-cyan-300
+                "
+                >
+
+                  COMPUTER:
                   {" "}
                   {computerRun}
-                </p>
+
+                </motion.p>
               )
             }
 
-          </div>
+          </motion.div>
 
         </div>
 
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-8">
 
           {
 
@@ -347,7 +442,8 @@ export default function Home() {
                 <motion.button
 
                   whileHover={{
-                    scale: 1.1
+                    scale: 1.12,
+                    rotate: 5
                   }}
 
                   whileTap={{
@@ -362,7 +458,36 @@ export default function Home() {
                     play(num)
                   }
 
-                  className="bg-gradient-to-r from-yellow-500 to-orange-600 p-8 rounded-3xl text-5xl font-bold shadow-2xl"
+                  className={`
+                    h-40
+                    rounded-[35px]
+                    text-7xl
+                    font-black
+                    shadow-2xl
+                    border-4
+                    transition-all
+                    duration-300
+
+                    ${
+                      num === 6
+
+                      ?
+
+                      "bg-gradient-to-br from-yellow-300 to-orange-600 border-yellow-100 shadow-[0_0_50px_rgba(255,200,0,0.9)]"
+
+                      :
+
+                      num === 4
+
+                      ?
+
+                      "bg-gradient-to-br from-blue-400 to-cyan-700 border-cyan-100 shadow-[0_0_50px_rgba(0,200,255,0.9)]"
+
+                      :
+
+                      "bg-gradient-to-br from-pink-500 to-red-700 border-pink-200 shadow-[0_0_40px_rgba(255,0,120,0.7)]"
+                    }
+                  `}
                 >
 
                   {num}
@@ -374,18 +499,39 @@ export default function Home() {
 
         </div>
 
-        <div className="flex justify-center mt-10">
+        <div className="flex justify-center mt-12">
 
-          <button
+          <motion.button
+
+            whileHover={{
+              scale: 1.08
+            }}
+
+            whileTap={{
+              scale: 0.92
+            }}
 
             onClick={resetGame}
 
-            className="bg-red-600 px-8 py-4 rounded-3xl text-2xl hover:scale-105 transition"
+            className="
+            px-10
+            py-5
+            rounded-full
+            text-3xl
+            font-black
+            bg-gradient-to-r
+            from-red-500
+            via-pink-600
+            to-purple-700
+            border-2
+            border-pink-200
+            shadow-[0_0_50px_rgba(255,0,120,0.8)]
+          "
           >
 
-            Reset Match
+            🔄 NEW MATCH
 
-          </button>
+          </motion.button>
 
         </div>
 
