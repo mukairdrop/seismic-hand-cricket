@@ -1,0 +1,16 @@
+{
+  "name": "seismic-hand-cricket",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "ethers": "^6.13.1",
+    "framer-motion": "^11.0.0",
+    "canvas-confetti": "^1.9.3"
+  }
+}
